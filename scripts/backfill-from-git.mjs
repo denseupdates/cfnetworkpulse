@@ -148,7 +148,7 @@ function extractGossipBlocks(html) {
 
 function parseArticleBlock(slug, block, commitDate) {
   const title = stripTags(pick(block, /<h3[^>]*class="card__title"[^>]*>([\s\S]*?)<\/h3>/i));
-  const dateStr = stripTags(pick(block, /<span[^>]*class="card__date"[^>]*>([\s\S]*?)<\/span>/i));
+  const dateStr = stripTags(pick(block, /<(?:span|time)[^>]*class="card__date"[^>]*>([\s\S]*?)<\/(?:span|time)>/i));
   const tag = stripTags(pick(block, /<span[^>]*class="card__tag"[^>]*>([\s\S]*?)<\/span>/i));
   const excerpt = stripTags(pick(block, /<p[^>]*class="card__excerpt"[^>]*>([\s\S]*?)<\/p>/i));
   const imgUrl = pick(block, /<img[^>]*class="card__image-img"[^>]*src="([^"]+)"/i)
